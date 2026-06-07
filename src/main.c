@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+FILE *__real_fopen(const char *filename, const char *mode);
+int __real_mkdir(const char *path, int mode);
 #include <stdint.h>
 #include <stdbool.h>
 #include <SDL.h>
@@ -222,7 +224,7 @@ void RtlDrawPpuFrame(uint8 *pixel_buffer, size_t pitch, uint32 render_flags) {
 #ifndef __vita__  
   uint8 *ppu_pixels = g_other_image ? g_my_pixels : g_pixels;
   for (size_t y = 0, y_end = g_snes_height; y < y_end; y++)
-    memcpy((uint8 *)pixel_buffer + y * pitch, ppu_pixels + y * 256 * 4, 256 * 4)
+    memcpy((uint8 *)pixel_buffer + y * pitch, ppu_pixels + y * 256 * 4, 256 * 4);
 #endif
 }
 
@@ -427,15 +429,15 @@ enum {
 };
 int available_games[3] = {0, 0, 0};
 int num_available_games = 0;
-int vita_main (unsigned int argc, char **argv);
+int vita_main(unsigned int argc, char **argv);
 int main(int argc, char** argv) {
-  SceUID main_thread = sceKernelCreateThread("SMWorld", vita_main, 0x40, 0x200000, 0, 0, NULL);
+  SceUID main_thread = sceKernelCreateThread("SMWorld", (SceKernelThreadEntry)vita_main, 0x40, 0x200000, 0, 0, NULL);
   if (main_thread >= 0) {
     sceKernelStartThread(main_thread, 0, NULL);
   }
   return sceKernelExitDeleteThread(0);
 }
-int vita_main (unsigned int argc, char **argv) {
+int vita_main(unsigned int argc, char **argv) {
 #else
 int main(int argc, char** argv) {
 #endif

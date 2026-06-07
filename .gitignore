@@ -1,23 +1,23 @@
-.DS_Store
-*.dSYM
-/.vs/
-/packages/
-/saves/
+# Build outputs
 *.o
-/smw
-/build/
-/smw.sfc
-SDL2.dll
-/smw.exe
-/glsl-shaders/
-/dis/
-/work
-smw_assets.dat
-__pycache__
-/enhanced/
-*.sfc
-*.vpk
-*.velf
 *.elf
-*.sfo
+*.velf
+*.self
+*.vpk
 *.bin
+*.sfo
+*.unstripped.elf
+
+# Game assets / copyrighted content
+smw_assets.dat
+*.sfc
+*.smc
+*.rom
+
+# Backups
+*.bak
+*.bak2
+
+# Local folders
+build/
+builds-finales/

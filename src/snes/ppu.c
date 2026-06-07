@@ -46,7 +46,7 @@ Ppu* ppu_init(void) {
     for (int i = 0; i < WORKER_THREADS_NUM; i++) {
       mutex_start[i] = sceKernelCreateSema("Worker Start", 0, 0, 1, NULL);
       mutex_end[i] = sceKernelCreateSema("Worker End", 0, 1, 1, NULL);
-      ppu_worker_threads[i] = sceKernelCreateThread("Worker Thread", &ppu_runLine_thread, 0x10000100, 0x100000, 0, 0, NULL);
+      ppu_worker_threads[i] = sceKernelCreateThread("Worker Thread", (SceKernelThreadEntry)ppu_runLine_thread, 0x10000100, 0x100000, 0, 0, NULL);
       sceKernelStartThread(ppu_worker_threads[i], sizeof(ids[i]), &ids[i]);
     }
   }
